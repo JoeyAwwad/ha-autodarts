@@ -5,6 +5,12 @@
 
 [[accept]]
 tool = "Scorecard"
+rule = "CIIBestPracticesID"
+reason = "won't fix"
+comment = "This personal repository does not participate in the voluntary OpenSSF Best Practices badge program. Badge enrollment is not a prerequisite for maintaining the integration."
+
+[[accept]]
+tool = "Scorecard"
 rule = "CodeReviewID"
 reason = "won't fix"
 comment = "One maintainer: nobody else can approve a pull request. Every change still goes through a pull request with all required checks."

@@ -28,7 +28,7 @@ concurrency:
 jobs:
   check:
     name: settings
-    if: ${{ !github.event.repository.fork }}
+    if: ${{ !github.event.repository.fork && vars.RELEASE_AUTOMATION_CLIENT_ID != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # The environment holds the private key of the release app; only main may use it.

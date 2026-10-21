@@ -35,7 +35,7 @@ concurrency:
 jobs:
   render:
     name: render (${{ matrix.language }})
-    if: ${{ !github.event.repository.fork }}
+    if: ${{ !github.event.repository.fork && vars.RELEASE_AUTOMATION_CLIENT_ID != '' }}
     runs-on: ubuntu-latest
     # The demo takes about three minutes, the images of one language about seven.
     timeout-minutes: 40

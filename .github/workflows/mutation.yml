@@ -65,6 +65,11 @@ jobs:
           pip install --require-hashes --no-deps -r "$mutation"
       - name: Run the mutants against the tests
         if: steps.kind.outputs.kind == 'python'
+        # mutmut embeds every string variant in generated source. This static
+        # source check sees inactive variants (such as XXrelink_requiredXX) and
+        # fails before any mutant runs. Keep it enabled in the normal CI suite.
+        env:
+          PYTEST_ADDOPTS: --deselect=tests/test_consistency.py::test_every_message_is_raised_and_every_raised_message_exists
         run: |
           if ! grep -qs '^\[mutmut\]' setup.cfg && ! grep -qs '^\[tool\.mutmut\]' pyproject.toml; then
             if [[ -d custom_components ]]; then
